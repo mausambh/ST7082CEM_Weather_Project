@@ -1,0 +1,48 @@
+DATA PREPROCESSING PLAN
+
+Student: Mausam Bhandari
+Student ID: 17624561
+Module: ST7082CEM
+
+Dataset: NOAA GHCNh Version 1.1.0
+Research period: 2001-2025
+Geographical scope: Eight South Asian countries
+Selected stations: 911
+Expected raw columns: 329
+
+PREPROCESSING STAGES
+
+1. Verify downloaded files against the manifest.
+2. Preserve original files in HDFS.
+3. Validate column names and schema.
+4. Identify malformed records.
+5. Convert columns to appropriate data types.
+6. Validate station identifiers and coordinates.
+7. Filter observations to the research period.
+8. Profile missing values for each variable.
+9. Apply source-specific quality control rules.
+10. Investigate duplicate station timestamps.
+11. Validate physical measurement ranges.
+12. Save cleaned observations in Parquet format.
+
+IMPORTANT RULES
+
+- Never overwrite the original raw dataset.
+- Maintain timestamps in UTC.
+- Preserve measurement and quality metadata.
+- Do not treat missing rainfall as zero.
+- Do not blindly sum cumulative precipitation.
+- Do not automatically remove extreme weather values.
+- Do not remove duplicate timestamps without investigation.
+- Record all cleaning decisions and affected row counts.
+- Prevent data leakage during predictive modelling.
+- Perform analytical processing using PySpark.
+- Use Tableau for final data visualisation.
+
+LIMITATIONS
+
+- Quality filtering rules require actual data profiling.
+- Missing value treatment is not yet finalised.
+- Station country validation uses approximate boundaries.
+- Multiple station file approval remains unconfirmed.
+- Processing takes place in a single-node environment.

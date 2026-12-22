@@ -1,0 +1,28 @@
+column,data_type,unit,description
+STATION,string,identifier,Unique weather station identifier
+Station_name,string,text,Weather station name
+DATE,timestamp,UTC,Observation date and time
+Year,integer,year,Observation year
+Month,integer,month,Observation month
+Day,integer,day,Observation day
+Hour,integer,hour,Observation hour
+Minute,integer,minute,Observation minute
+LATITUDE,double,degrees,Station latitude
+LONGITUDE,double,degrees,Station longitude
+ELEVATION,double,metres,Station elevation
+temperature,double,Celsius,Air temperature
+dew_point_temperature,double,Celsius,Dew point temperature
+station_level_pressure,double,hPa,Atmospheric pressure at station
+sea_level_pressure,double,hPa,Pressure adjusted to sea level
+wind_direction,string,degrees,Wind direction from true north
+wind_speed,double,m/s,Wind speed
+wind_gust,double,m/s,Peak short duration wind speed
+precipitation,double,mm,Nominal hourly liquid precipitation
+relative_humidity,string,percent,Relative humidity
+wet_bulb_temperature,double,Celsius,Wet bulb temperature
+visibility,double,km,Horizontal visibility
+snow_depth,double,mm,Snowpack depth
+precipitation_3_hour,double,mm,Three hour precipitation
+precipitation_6_hour,double,mm,Six hour precipitation
+precipitation_12_hour,double,mm,Twelve hour precipitation
+precipitation_24_hour,double,mm,Twenty four hour precipitation

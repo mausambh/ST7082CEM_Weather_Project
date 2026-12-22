@@ -1,0 +1,16 @@
+worksheet_id,dashboard,worksheet,chart_type
+01,1,Weather station distribution,Symbol map
+02,1,Observation coverage by country,Bar chart
+03,1,Historical temperature trends,Line chart
+04,1,Monthly temperature patterns,Heatmap
+05,1,Seasonal temperature distribution,Box plot
+06,2,Relative humidity distribution,Histogram
+07,2,Wind speed and direction,Wind rose
+08,2,Dew point vs temperature,Scatter plot
+09,2,Meteorological correlations,Correlation heatmap
+10,2,Extreme temperature hotspots,Geographical map
+11,3,Actual vs predicted temperature,Line chart
+12,3,Baseline and model comparison,Grouped bar chart
+13,3,Prediction residual analysis,Scatter plot
+14,3,Prediction errors by country,Bar chart
+15,3,Spark processing performance,Line chart

@@ -1,0 +1,48 @@
+# ─── Raw and derived data — NEVER commit (the archive is 24 GB) ───
+data/
+raw/
+cleaned/
+features/
+models/
+results/
+benchmarks/
+development/
+output/
+*.psv
+*.parquet
+*.crc
+_SUCCESS
+
+# ─── Linux trash and OS clutter ───
+.Trash-1000/
+.Trash*/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Python ───
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ─── Spark / Hadoop ───
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+
+# ─── Tableau working and recovery files ───
+*.twbr
+~*.twb*
+
+# ─── Third-party documentation (linked in README, not redistributed) ───
+docs/ghcnh_DOCUMENTATION.pdf
+docs/ghcnh-columns.pdf
+
+# ─── Superseded / empty ───
+tableau/South_Asia_Weather.twbx
+connection_test.txt
+report/

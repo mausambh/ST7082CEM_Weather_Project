@@ -1,0 +1,12 @@
+model,stage,elapsed_seconds,observations,detail
+Gradient-Boosted Tree,fit,15.058610632999716,287852,20 iterations; depth=4; bins=32; stepSize=0.1; seed=42; maxMemoryInMB=64
+Gradient-Boosted Tree,validation,7.000380044999929,1489314,Prediction plan plus Parquet write; validation scan excluded
+Gradient-Boosted Tree,testing,7.120541919000061,1658763,Prediction plan plus Parquet write; validation scan excluded
+Linear Regression,validation,9.591541361000054,1489314,Prediction plan plus Parquet write; validation scan excluded
+Linear Regression,testing,11.13091292900026,1658763,Prediction plan plus Parquet write; validation scan excluded
+Random Forest,validation,8.185605158999806,1489314,Prediction plan plus Parquet write; validation scan excluded
+Persistence,validation,6.602397353000015,1489314,Prediction plan plus Parquet write; validation scan excluded
+Random Forest,testing,8.648047955000038,1658763,Prediction plan plus Parquet write; validation scan excluded
+Persistence,testing,6.076567290999719,1658763,Prediction plan plus Parquet write; validation scan excluded
+Linear Regression,fit,16.43575249200012,287852,L2=0.01; L-BFGS; maxIter=30; standardization enabled
+Random Forest,fit,6.615009679000195,287852,20 trees; depth=6; bins=32; seed=42; maxMemoryInMB=64

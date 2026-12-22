@@ -1,0 +1,74 @@
+PREDICTIVE MODELLING PLAN
+
+Student: Mausam Bhandari
+Student ID: 17624561
+Module: ST7082CEM
+
+PREDICTIVE TASK
+
+Next-hour air temperature forecasting.
+Task type: Regression.
+Framework: PySpark MLlib.
+
+SELECTED MODELS
+
+Baseline: Persistence Model
+Model 1: Linear Regression
+Model 2: Random Forest Regression
+Model 3: Gradient-Boosted Tree Regression
+
+TARGET VARIABLE
+
+Actual air temperature one hour after prediction time.
+
+CANDIDATE FEATURES
+
+- Current temperature
+- Historical temperature
+- Dew point temperature
+- Relative humidity
+- Wind speed
+- Atmospheric pressure
+- Latitude
+- Longitude
+- Elevation
+- Hour
+- Month
+
+PROPOSED CHRONOLOGICAL SPLIT
+
+Training: 2001-2019
+Validation: 2020-2022
+Testing: 2023-2025
+
+EVALUATION METRICS
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- Coefficient of Determination (R-squared)
+- Training execution time
+- Prediction execution time
+
+EXPERIMENTAL RULES
+
+- Use one predictive task only.
+- Use identical eligible test records for all models.
+- Match targets using station and hourly timestamp.
+- Do not assume the next row represents the next hour.
+- Do not use future observations as input features.
+- Prevent target leakage across temporal split boundaries.
+- Fit preprocessing transformations using training data.
+- Tune models using validation data.
+- Keep test data separate until final evaluation.
+- Preserve random seeds where applicable.
+- Compare trained models against the persistence baseline.
+- Record model parameters and computational performance.
+- Save trained models and evaluation results.
+
+LIMITATIONS
+
+- Feature selection depends on actual data quality.
+- Temporal split boundaries are provisional.
+- Missing next-hour targets must not be fabricated.
+- Performance improvements are not guaranteed.
+- Single-node computing environment.

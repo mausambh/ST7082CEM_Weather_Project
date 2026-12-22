@@ -1,0 +1,2 @@
+selected_model,selection_rule
+Linear Regression,Minimum validation RMSE; then MAE; then model name
