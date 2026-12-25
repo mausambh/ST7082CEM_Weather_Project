@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290.3333282470703" height="1484.7333211898804" viewBox="-16 -16 290.3333282470703 1484.7333211898804"><style>/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+:root, [data-bs-theme="light"] {
+  --spark-sql-cluster-fill: #A0DFFF;
+  --spark-sql-cluster-stroke: #3EC0FF;
+  --spark-sql-node-fill: #C3EBFF;
+  --spark-sql-edge: #444;
+  --spark-sql-selected-fill: #E25A1CFF;
+  --spark-sql-selected-stroke: #317EACFF;
+  --spark-sql-linked-fill: #FFC106FF;
+  --spark-sql-search-stroke: #FD7E14;
+}
+[data-bs-theme="dark"] {
+  --spark-sql-cluster-fill: #1a5276;
+  --spark-sql-cluster-stroke: #5dade2;
+  --spark-sql-node-fill: #1b4f72;
+  --spark-sql-edge: #adb5bd;
+  --spark-sql-selected-fill: #c0470fff;
+  --spark-sql-selected-stroke: #5dade2ff;
+  --spark-sql-linked-fill: #d4a00aff;
+  --spark-sql-search-stroke: #ffa94d;
+}
+
+svg g.label {
+  font-size: 0.85rem;
+  font-weight: normal;
+  text-shadow: none;
+  color: var(--bs-body-color);
+}
+
+svg g.cluster rect {
+  fill: var(--spark-sql-cluster-fill);
+  stroke: var(--spark-sql-cluster-stroke);
+  stroke-width: 1px;
+}
+
+svg g.cluster &gt; g.label {
+  font-size: 0.75em;
+  font-style: italic;
+}
+
+svg g.node rect {
+  fill: var(--spark-sql-node-fill);
+  stroke: var(--spark-sql-cluster-stroke);
+  stroke-width: 1px;
+}
+
+/* Highlight the SparkPlan node name */
+svg text :first-child:not(.stageId-and-taskId-metrics) {
+  font-weight: bold;
+  font-size: 0.85em;
+}
+
+svg text {
+  fill: var(--bs-body-color);
+}
+
+svg path {
+  stroke: var(--spark-sql-edge);
+  stroke-width: 1.5px;
+}
+
+/* Breaks the long string like file path when showing tooltips */
+.tooltip-inner {
+  word-wrap:break-word;
+}
+
+/* Breaks the long job url list when showing Details for Query in SQL */
+.job-url {
+  word-wrap: break-word;
+}
+
+svg g.node rect.selected {
+  fill: var(--spark-sql-selected-fill);
+  stroke: var(--spark-sql-selected-stroke);
+  stroke-width: 2px;
+}
+
+svg g.node rect.linked {
+  fill: var(--spark-sql-linked-fill);
+  stroke: var(--spark-sql-selected-stroke);
+  stroke-width: 2px;
+}
+
+svg path.linked {
+  fill: var(--spark-sql-selected-stroke);
+  stroke: var(--spark-sql-selected-stroke);
+  stroke-width: 2px;
+}
+
+/* Detail side panel */
+#plan-viz-details-panel .card {
+  font-size: 0.75rem;
+}
+
+#plan-viz-details-panel .card-body {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+#plan-viz-details-panel .card-header {
+  background-color: var(--spark-sql-node-fill);
+  border-bottom-color: var(--spark-sql-cluster-stroke);
+}
+
+#plan-viz-details-panel .table th,
+#plan-viz-details-panel .table td:first-child {
+  white-space: nowrap;
+}
+
+#plan-viz-details-panel .table td:last-child {
+  word-break: break-word;
+}
+
+/* Edge labels showing row counts */
+.edgeLabel text {
+  font-size: 10px;
+  fill: var(--bs-secondary-color);
+}
+
+/* SVG text color for dark mode support */
+#plan-viz-graph .node text,
+#plan-viz-graph g.cluster text {
+  fill: var(--bs-body-color);
+}
+
+#plan-viz-graph {
+  position: relative;
+}
+
+#plan-viz-graph svg {
+  width: 100%;
+  height: 70vh;
+  max-height: 70vh;
+  display: block;
+  cursor: grab;
+  background-color: var(--bs-body-bg);
+  user-select: none;
+}
+
+#plan-viz-graph svg.grabbing {
+  cursor: grabbing;
+}
+
+/* Allow text selection inside HTML labels (detailed mode metrics tables) */
+#plan-viz-graph svg foreignObject,
+#plan-viz-graph svg foreignObject * {
+  user-select: text;
+}
+
+.plan-viz-zoom-toolbar {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+.plan-viz-zoom-toolbar #plan-viz-zoom-level {
+  display: inline-block;
+  min-width: 3.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#plan-viz-search-expanded {
+  width: auto;
+}
+
+#plan-viz-search-input {
+  width: 12rem;
+}
+
+#plan-viz-search-count {
+  min-width: 4.5rem;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+}
+
+#plan-viz-search-count.no-match {
+  color: var(--bs-danger);
+}
+
+/* Search result highlight: outline matched node/cluster with the search color. */
+svg g.node rect.search-match,
+svg g.cluster.search-match &gt; rect {
+  stroke: var(--spark-sql-search-stroke);
+  stroke-width: 3px;
+}
+
+/* Currently active match: keep the outline visible and add an accent fill. */
+svg g.node rect.search-match.search-active {
+  fill: var(--spark-sql-linked-fill);
+}
+
+/* Dim non-matching nodes/clusters when a search is active.
+   `!important` is needed because dagre-d3 writes an inline `opacity: 1`
+   style on each &lt;g class="node"&gt;/&lt;g class="cluster"&gt; at render time. */
+svg g.node.search-dimmed,
+svg g.cluster.search-dimmed {
+  opacity: 0.3 !important;
+}
+
+/* Inline &lt;pre&gt; renderer used by the shared SQL DataTable column factory
+ * (sql-table-utils.js) on the execution detail page. Keeps long SQL/error
+ * text legible without stretching the row. */
+.sql-cell-pre {
+  font-size: 0.85rem;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  background-color: transparent;
+}
+
+/* Collapsible disclosure used for long Description / Error Message cells.
+ * Uses the native &lt;details&gt;/&lt;summary&gt; element so no JavaScript is needed. */
+.sql-cell-details &gt; summary {
+  cursor: pointer;
+  font-family: var(--bs-font-monospace);
+  font-size: 0.85rem;
+  list-style: revert;
+  user-select: none;
+}
+.sql-cell-details[open] &gt; summary {
+  margin-bottom: 0.25rem;
+}
+
+/* Zoom hint overlay */
+.plan-viz-zoom-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+.plan-viz-zoom-hint.visible {
+  opacity: 1;
+}</style><g class="zoom-layer"><g><g class="output"><g class="clusters"><g class="cluster" id="cluster1" style="opacity: 1;" transform="translate(129.16666412353516,1350.4166555404663)"><rect width="115.19999694824219" height="53.89999961853027" x="-57.599998474121094" y="-26.949999809265137" rx="5" ry="5"/><g class="label"><g transform="translate(52.599998474121094,-21.949999809265137)" text-anchor="end"><text><tspan xml:space="preserve" dy="1em" x="1">(7) / 97 ms</tspan></text></g></g></g><g class="cluster" id="cluster4" style="opacity: 1;" transform="translate(129.16666412353516,1083.833324432373)"><rect width="115.19999694824219" height="258.5333309173584" x="-57.599998474121094" y="-129.2666654586792" rx="5" ry="5"/><g class="label"><g transform="translate(52.599998474121094,-124.2666654586792)" text-anchor="end"><text><tspan xml:space="preserve" dy="1em" x="1">(6) / 3.0 s</tspan></text></g></g></g><g class="cluster" id="cluster10" style="opacity: 1;" transform="translate(124.58124732971191,774.0833268165588)"><rect width="226.1374969482422" height="183.16666507720947" x="-113.0687484741211" y="-91.58333253860474" rx="5" ry="5"/><g class="label"><g transform="translate(108.0687484741211,-86.58333253860474)" text-anchor="end"><text><tspan xml:space="preserve" dy="1em" x="1">(5) / 5.9 s</tspan></text></g></g></g><g class="cluster" id="cluster14" style="opacity: 1;" transform="translate(54.92916536331177,620.549994468689)"><rect width="70.69166660308838" height="53.89999961853027" x="-35.34583330154419" y="-26.949999809265137" rx="5" ry="5"/><g class="label"><g transform="translate(30.34583330154419,-21.949999809265137)" text-anchor="end"><text><tspan xml:space="preserve" dy="1em" x="1">(2) / 3.1 s</tspan></text></g></g></g><g class="cluster" id="cluster17" style="opacity: 1;" transform="translate(59.58333206176758,354.66666316986084)"><rect width="119.16666412353516" height="222.13333129882812" x="-59.58333206176758" y="-111.06666564941406" rx="5" ry="5"/><g class="label"><g transform="translate(54.58333206176758,-106.06666564941406)" text-anchor="end"><text><tspan xml:space="preserve" dy="1em" x="1">(1) / 18.6 s</tspan></text></g></g></g><g class="cluster" id="cluster22" style="opacity: 1;" transform="translate(198.74999618530273,574.1166615486145)"><rect width="115.19999694824219" height="146.7666654586792" x="-57.599998474121094" y="-73.3833327293396" rx="5" ry="5"/><g class="label"><g transform="translate(52.599998474121094,-68.3833327293396)" text-anchor="end"><text><tspan xml:space="preserve" dy="1em" x="1">(4) / 2.8 s</tspan></text></g></g></g><g class="cluster" id="cluster26" style="opacity: 1;" transform="translate(198.74999618530273,224.11666440963745)"><rect width="119.16666412353516" height="297.49999713897705" x="-59.58333206176758" y="-148.74999856948853" rx="5" ry="5"/><g class="label"><g transform="translate(54.58333206176758,-143.74999856948853)" text-anchor="end"><text><tspan xml:space="preserve" dy="1em" x="1">(3) / 34.3 s</tspan></text></g></g></g></g><g class="edgePaths"><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,1359.8666553497314L129.16666412353516,1362.7833220163982C129.16666412353516,1365.6999886830647,129.16666412353516,1371.5333220163982,129.16666412353516,1379.155544201533C129.16666412353516,1386.777766386668,129.16666412353516,1396.1888774236043,129.16666412353516,1405.5999884605408C129.16666412353516,1415.0110994974773,129.16666412353516,1424.4222105344136,129.16666412353516,1429.127766052882L129.16666412353516,1433.83332157135" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead263)" style="fill: none"/><defs><marker id="arrowhead263" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,1288.4666557312012L129.16666412353516,1291.383322397868C129.16666412353516,1294.2999890645344,129.16666412353516,1300.133322397868,129.16666412353516,1305.9666557312012C129.16666412353516,1311.7999890645344,129.16666412353516,1317.633322397868,129.16666412353516,1323.4666557312012C129.16666412353516,1329.2999890645344,129.16666412353516,1335.133322397868,129.16666412353516,1338.0499890645344L129.16666412353516,1340.9666557312012" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead264)" style="fill: none"/><defs><marker id="arrowhead264" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,1195.5999898910522L129.16666412353516,1198.516656557719C129.16666412353516,1201.4333232243855,129.16666412353516,1207.266656557719,129.16666412353516,1214.8888787428539C129.16666412353516,1222.5111009279888,129.16666412353516,1231.922211964925,129.16666412353516,1241.3333230018616C129.16666412353516,1250.744434038798,129.16666412353516,1260.1555450757344,129.16666412353516,1264.8611005942028L129.16666412353516,1269.566656112671" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead265)" style="fill: none"/><defs><marker id="arrowhead265" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,1120.2333240509033L129.16666412353516,1124.9388795693715C129.16666412353516,1129.6444350878398,129.16666412353516,1139.0555461247761,129.16666412353516,1148.4666571617126C129.16666412353516,1157.8777681986492,129.16666412353516,1167.2888792355855,129.16666412353516,1171.9944347540538L129.16666412353516,1176.699990272522" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead266)" style="fill: none"/><defs><marker id="arrowhead266" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,1044.8666582107544L129.16666412353516,1049.5722137292225C129.16666412353516,1054.277769247691,129.16666412353516,1063.6888802846272,129.16666412353516,1073.0999913215637C129.16666412353516,1082.5111023585002,129.16666412353516,1091.9222133954365,129.16666412353516,1096.627768913905L129.16666412353516,1101.333324432373" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead267)" style="fill: none"/><defs><marker id="arrowhead267" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,990.9666585922241L129.16666412353516,993.8833252588907C129.16666412353516,996.7999919255575,129.16666412353516,1002.6333252588907,129.16666412353516,1008.4666585922241C129.16666412353516,1014.2999919255575,129.16666412353516,1020.1333252588907,129.16666412353516,1023.0499919255575L129.16666412353516,1025.9666585922241" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead268)" style="fill: none"/><defs><marker id="arrowhead268" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,919.5666589736938L129.16666412353516,922.4833256403605C129.16666412353516,925.3999923070272,129.16666412353516,931.2333256403605,129.16666412353516,937.0666589736938C129.16666412353516,942.8999923070272,129.16666412353516,948.7333256403605,129.16666412353516,954.5666589736938C129.16666412353516,960.3999923070272,129.16666412353516,966.2333256403605,129.16666412353516,969.1499923070272L129.16666412353516,972.0666589736938" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead269)" style="fill: none"/><defs><marker id="arrowhead269" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,848.1666593551636L129.16666412353516,851.0833260218302C129.16666412353516,853.999992688497,129.16666412353516,859.8333260218302,129.16666412353516,865.6666593551636C129.16666412353516,871.499992688497,129.16666412353516,877.3333260218302,129.16666412353516,883.1666593551636C129.16666412353516,888.999992688497,129.16666412353516,894.8333260218302,129.16666412353516,897.749992688497L129.16666412353516,900.6666593551636" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead270)" style="fill: none"/><defs><marker id="arrowhead270" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,794.2666597366333L129.16666412353516,797.1833264032999C129.16666412353516,800.0999930699667,129.16666412353516,805.9333264032999,129.16666412353516,811.7666597366333C129.16666412353516,817.5999930699667,129.16666412353516,823.4333264032999,129.16666412353516,826.3499930699667L129.16666412353516,829.2666597366333" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead271)" style="fill: none"/><defs><marker id="arrowhead271" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M129.16666412353516,718.8999938964844L129.16666412353516,723.6055494149526C129.16666412353516,728.3111049334208,129.16666412353516,737.7222159703573,129.16666412353516,747.1333270072937C129.16666412353516,756.5444380442301,129.16666412353516,765.9555490811666,129.16666412353516,770.6611045996348L129.16666412353516,775.366660118103" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead272)" style="fill: none"/><defs><marker id="arrowhead272" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M59.58333206176758,629.9999942779541L59.58333206176758,632.9166609446207C59.58333206176758,635.8333276112875,59.58333206176758,641.6666609446207,59.58333206176758,647.4999942779541C59.58333206176758,653.3333276112875,59.58333206176758,659.1666609446207,59.58333206176758,664.9999942779541C59.58333206176758,670.8333276112875,59.58333206176758,676.6666609446207,67.11399575811323,682.4999942779541C74.6446594544589,688.3333276112875,89.70598684715021,694.1666609446207,97.23665054349588,697.0833276112875L104.76731423984154,699.9999942779541" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead273)" style="fill: none"/><defs><marker id="arrowhead273" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M59.58333206176758,537.1333284378052L59.58333206176758,541.8388839562734C59.58333206176758,546.5444394747416,59.58333206176758,555.9555505116781,59.58333206176758,565.3666615486145C59.58333206176758,574.7777725855509,59.58333206176758,584.1888836224874,59.58333206176758,591.8111058076223C59.58333206176758,599.4333279927572,59.58333206176758,605.2666613260905,59.58333206176758,608.1833279927572L59.58333206176758,611.0999946594238" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead274)" style="fill: none"/><defs><marker id="arrowhead274" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M59.58333206176758,448.2333288192749L59.58333206176758,451.1499954859416C59.58333206176758,454.0666621526082,59.58333206176758,459.8999954859416,59.58333206176758,465.7333288192749C59.58333206176758,471.5666621526082,59.58333206176758,477.3999954859416,59.58333206176758,483.2333288192749C59.58333206176758,489.0666621526082,59.58333206176758,494.8999954859416,59.58333206176758,500.7333288192749C59.58333206176758,506.5666621526082,59.58333206176758,512.3999954859415,59.58333206176758,515.3166621526083L59.58333206176758,518.2333288192749" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead275)" style="fill: none"/><defs><marker id="arrowhead275" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M59.58333206176758,355.366662979126L59.58333206176758,358.28332964579266C59.58333206176758,361.1999963124593,59.58333206176758,367.03332964579266,59.58333206176758,374.65555183092755C59.58333206176758,382.27777401606244,59.58333206176758,391.68888505299884,59.58333206176758,401.0999960899353C59.58333206176758,410.51110712687176,59.58333206176758,419.92221816380817,59.58333206176758,424.6277736822764L59.58333206176758,429.33332920074463" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead276)" style="fill: none"/><defs><marker id="arrowhead276" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M59.58333206176758,279.99999713897705L59.58333206176758,284.70555265744525C59.58333206176758,289.4111081759135,59.58333206176758,298.8222192128499,59.58333206176758,308.2333302497864C59.58333206176758,317.64444128672284,59.58333206176758,327.05555232365924,59.58333206176758,331.7611078421275L59.58333206176758,336.4666633605957" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead277)" style="fill: none"/><defs><marker id="arrowhead277" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M59.58333206176758,187.13333129882812L59.58333206176758,191.83888681729636C59.58333206176758,196.54444233576456,59.58333206176758,205.95555337270102,59.58333206176758,215.36666440963745C59.58333206176758,224.77777544657388,59.58333206176758,234.18888648351034,59.58333206176758,241.81110866864523C59.58333206176758,249.43333085378012,59.58333206176758,255.26666418711343,59.58333206176758,258.1833308537801L59.58333206176758,261.0999975204468" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead278)" style="fill: none"/><defs><marker id="arrowhead278" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M198.74999618530273,629.9999942779541L198.74999618530273,632.9166609446207C198.74999618530273,635.8333276112875,198.74999618530273,641.6666609446207,198.74999618530273,647.4999942779541C198.74999618530273,653.3333276112875,198.74999618530273,659.1666609446207,198.74999618530273,664.9999942779541C198.74999618530273,670.8333276112875,198.74999618530273,676.6666609446207,191.21933248895706,682.4999942779541C183.68866879261142,688.3333276112875,168.62734139992008,694.1666609446207,161.09667770357444,697.0833276112875L153.56601400722877,699.9999942779541" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead279)" style="fill: none"/><defs><marker id="arrowhead279" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M198.74999618530273,537.1333284378052L198.74999618530273,541.8388839562734C198.74999618530273,546.5444394747416,198.74999618530273,555.9555505116781,198.74999618530273,565.3666615486145C198.74999618530273,574.7777725855509,198.74999618530273,584.1888836224874,198.74999618530273,591.8111058076223C198.74999618530273,599.4333279927572,198.74999618530273,605.2666613260905,198.74999618530273,608.1833279927572L198.74999618530273,611.0999946594238" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead280)" style="fill: none"/><defs><marker id="arrowhead280" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M198.74999618530273,448.2333288192749L198.74999618530273,451.1499954859416C198.74999618530273,454.0666621526082,198.74999618530273,459.8999954859416,198.74999618530273,465.7333288192749C198.74999618530273,471.5666621526082,198.74999618530273,477.3999954859416,198.74999618530273,483.2333288192749C198.74999618530273,489.0666621526082,198.74999618530273,494.8999954859416,198.74999618530273,500.7333288192749C198.74999618530273,506.5666621526082,198.74999618530273,512.3999954859415,198.74999618530273,515.3166621526083L198.74999618530273,518.2333288192749" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead281)" style="fill: none"/><defs><marker id="arrowhead281" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M198.74999618530273,355.366662979126L198.74999618530273,358.28332964579266C198.74999618530273,361.1999963124593,198.74999618530273,367.03332964579266,198.74999618530273,374.65555183092755C198.74999618530273,382.27777401606244,198.74999618530273,391.68888505299884,198.74999618530273,401.0999960899353C198.74999618530273,410.51110712687176,198.74999618530273,419.92221816380817,198.74999618530273,424.6277736822764L198.74999618530273,429.33332920074463" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead282)" style="fill: none"/><defs><marker id="arrowhead282" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M198.74999618530273,279.99999713897705L198.74999618530273,284.70555265744525C198.74999618530273,289.4111081759135,198.74999618530273,298.8222192128499,198.74999618530273,308.2333302497864C198.74999618530273,317.64444128672284,198.74999618530273,327.05555232365924,198.74999618530273,331.7611078421275L198.74999618530273,336.4666633605957" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead283)" style="fill: none"/><defs><marker id="arrowhead283" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M198.74999618530273,187.13333129882812L198.74999618530273,191.83888681729636C198.74999618530273,196.54444233576456,198.74999618530273,205.95555337270102,198.74999618530273,215.36666440963745C198.74999618530273,224.77777544657388,198.74999618530273,234.18888648351034,198.74999618530273,241.81110866864523C198.74999618530273,249.43333085378012,198.74999618530273,255.26666418711343,198.74999618530273,258.1833308537801L198.74999618530273,261.0999975204468" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead284)" style="fill: none"/><defs><marker id="arrowhead284" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M198.74999618530273,111.7666654586792L198.74999618530273,116.47222097714742C198.74999618530273,121.17777649561565,198.74999618530273,130.5888875325521,198.74999618530273,139.99999856948853C198.74999618530273,149.41110960642496,198.74999618530273,158.82222064336142,198.74999618530273,163.52777616182962L198.74999618530273,168.23333168029785" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead285)" style="fill: none"/><defs><marker id="arrowhead285" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g><g class="edgePath" style="opacity: 1;"><path class="path" d="M198.74999618530273,18.899999618530273L198.74999618530273,23.605555136998493C198.74999618530273,28.311110655466717,198.74999618530273,37.72222169240316,198.74999618530273,47.1333327293396C198.74999618530273,56.54444376627604,198.74999618530273,65.95555480321248,198.74999618530273,73.57777698834737C198.74999618530273,81.19999917348225,198.74999618530273,87.0333325068156,198.74999618530273,89.94999917348225L198.74999618530273,92.86666584014893" marker-end="url(http://localhost:4040/SQL/execution/?id=0#arrowhead286)" style="fill: none"/><defs><marker id="arrowhead286" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="8" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1px; stroke-dasharray: 1px, 0px;"/></marker></defs></g></g><g class="edgeLabels"><g class="edgeLabel" style="opacity: 1;" transform="translate(136.5666642189026,1405.5999884605408)"><g transform="translate(-2.4000000953674316,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">8</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(141.3666639328003,1241.3333230018616)"><g transform="translate(-7.199999809265137,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">164</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(141.3666639328003,1148.4666571617126)"><g transform="translate(-7.199999809265137,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">522</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(141.3666639328003,1073.0999913215637)"><g transform="translate(-7.199999809265137,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">522</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(153.06666374206543,747.1333270072937)"><g transform="translate(-18.899999618530273,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">3,020,485</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(83.48333168029785,401.0999960899353)"><g transform="translate(-18.899999618530273,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">3,020,485</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(83.48333168029785,308.2333302497864)"><g transform="translate(-18.899999618530273,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">3,020,485</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(83.48333168029785,215.36666440963745)"><g transform="translate(-18.899999618530273,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">3,020,485</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(210.94999599456787,565.3666615486145)"><g transform="translate(-7.199999809265137,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">522</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(210.94999599456787,401.0999960899353)"><g transform="translate(-7.199999809265137,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">953</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform=""><g transform="translate(0,0)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1"/></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(222.649995803833,215.36666440963745)"><g transform="translate(-18.899999618530273,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">3,020,485</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(222.649995803833,139.99999856948853)"><g transform="translate(-18.899999618530273,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">3,020,485</tspan></text></g></g><g class="edgeLabel" style="opacity: 1;" transform="translate(222.649995803833,47.1333327293396)"><g transform="translate(-18.899999618530273,-5.733333110809326)" class="label"><text style="font-size: 10px;"><tspan xml:space="preserve" dy="1em" x="1">3,020,485</tspan></text></g></g></g><g class="nodes"><g class="node" style="opacity: 1;" id="node0" transform="translate(129.16666412353516,1443.2833213806152)"><rect rx="5" ry="5" x="-61.15833282470703" y="-9.449999809265137" width="122.31666564941406" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-58.15833282470703,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">TakeOrderedAndProject</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node2" transform="translate(129.16666412353516,1350.4166555404663)"><rect rx="5" ry="5" x="-40.099998474121094" y="-9.449999809265137" width="80.19999694824219" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-37.099998474121094,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">HashAggregate</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node3" transform="translate(129.16666412353516,1279.016655921936)"><rect rx="5" ry="5" x="-25.79166603088379" y="-9.449999809265137" width="51.58333206176758" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-22.79166603088379,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Exchange</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node5" transform="translate(129.16666412353516,1186.149990081787)"><rect rx="5" ry="5" x="-40.099998474121094" y="-9.449999809265137" width="80.19999694824219" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-37.099998474121094,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">HashAggregate</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node6" transform="translate(129.16666412353516,1110.7833242416382)"><rect rx="5" ry="5" x="-40.099998474121094" y="-9.449999809265137" width="80.19999694824219" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-37.099998474121094,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">HashAggregate</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node7" transform="translate(129.16666412353516,1035.4166584014893)"><rect rx="5" ry="5" x="-40.099998474121094" y="-9.449999809265137" width="80.19999694824219" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-37.099998474121094,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">HashAggregate</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node8" transform="translate(129.16666412353516,981.516658782959)"><rect rx="5" ry="5" x="-20.316667556762695" y="-9.449999809265137" width="40.63333511352539" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-17.316667556762695,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Project</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node9" transform="translate(129.16666412353516,910.1166591644287)"><rect rx="5" ry="5" x="-22.274999618530273" y="-9.449999809265137" width="44.54999923706055" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-19.274999618530273,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Window</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node11" transform="translate(129.16666412353516,838.7166595458984)"><rect rx="5" ry="5" x="-13.191666603088379" y="-9.449999809265137" width="26.383333206176758" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-10.191666603088379,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Sort</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node12" transform="translate(129.16666412353516,784.8166599273682)"><rect rx="5" ry="5" x="-20.316667556762695" y="-9.449999809265137" width="40.63333511352539" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-17.316667556762695,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Project</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node13" transform="translate(129.16666412353516,709.4499940872192)"><rect rx="5" ry="5" x="-38.641666412353516" y="-9.449999809265137" width="77.28333282470703" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-35.641666412353516,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">SortMergeJoin</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node15" transform="translate(59.58333206176758,620.549994468689)"><rect rx="5" ry="5" x="-13.191666603088379" y="-9.449999809265137" width="26.383333206176758" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-10.191666603088379,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Sort</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node16" transform="translate(59.58333206176758,527.68332862854)"><rect rx="5" ry="5" x="-25.79166603088379" y="-9.449999809265137" width="51.58333206176758" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-22.79166603088379,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Exchange</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node18" transform="translate(59.58333206176758,438.78332901000977)"><rect rx="5" ry="5" x="-20.316667556762695" y="-9.449999809265137" width="40.63333511352539" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-17.316667556762695,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Project</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node19" transform="translate(59.58333206176758,345.91666316986084)"><rect rx="5" ry="5" x="-15.958333015441895" y="-9.449999809265137" width="31.91666603088379" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-12.958333015441895,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Filter</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node20" transform="translate(59.58333206176758,270.5499973297119)"><rect rx="5" ry="5" x="-42.08333206176758" y="-9.449999809265137" width="84.16666412353516" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-39.08333206176758,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">ColumnarToRow</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node21" transform="translate(59.58333206176758,177.683331489563)"><rect rx="5" ry="5" x="-35.400001525878906" y="-9.449999809265137" width="70.80000305175781" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-32.400001525878906,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Scan parquet </tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node23" transform="translate(198.74999618530273,620.549994468689)"><rect rx="5" ry="5" x="-13.191666603088379" y="-9.449999809265137" width="26.383333206176758" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-10.191666603088379,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Sort</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node24" transform="translate(198.74999618530273,527.68332862854)"><rect rx="5" ry="5" x="-40.099998474121094" y="-9.449999809265137" width="80.19999694824219" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-37.099998474121094,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">HashAggregate</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node25" transform="translate(198.74999618530273,438.78332901000977)"><rect rx="5" ry="5" x="-25.79166603088379" y="-9.449999809265137" width="51.58333206176758" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-22.79166603088379,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Exchange</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node27" transform="translate(198.74999618530273,345.91666316986084)"><rect rx="5" ry="5" x="-40.099998474121094" y="-9.449999809265137" width="80.19999694824219" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-37.099998474121094,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">HashAggregate</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node28" transform="translate(198.74999618530273,270.5499973297119)"><rect rx="5" ry="5" x="-20.316667556762695" y="-9.449999809265137" width="40.63333511352539" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-17.316667556762695,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Project</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node29" transform="translate(198.74999618530273,177.683331489563)"><rect rx="5" ry="5" x="-15.958333015441895" y="-9.449999809265137" width="31.91666603088379" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-12.958333015441895,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Filter</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node30" transform="translate(198.74999618530273,102.31666564941406)"><rect rx="5" ry="5" x="-42.08333206176758" y="-9.449999809265137" width="84.16666412353516" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-39.08333206176758,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">ColumnarToRow</tspan></text></g></g></g><g class="node" style="opacity: 1;" id="node31" transform="translate(198.74999618530273,9.449999809265137)"><rect rx="5" ry="5" x="-35.400001525878906" y="-9.449999809265137" width="70.80000305175781" height="18.899999618530273" class="label-container"/><g class="label" transform="translate(0,0)"><g transform="translate(-32.400001525878906,-6.449999809265137)"><text><tspan xml:space="preserve" dy="1em" x="1">Scan parquet </tspan></text></g></g></g></g></g></g></g></svg>

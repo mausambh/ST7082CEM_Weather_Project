@@ -56,18 +56,22 @@ and the data is never collected to the driver.
 ## Repository layout
 
 ```
-notebooks/   00-10, in execution order, with outputs retained
+notebooks/   00-11, in execution order, with outputs retained
 scripts/     download_weather.py and check_download_progress.py, run from the
              shell before notebook 01 to acquire and verify the raw archive
-docs/        download manifests, station lists, review logs, requirements.txt
-             and the planning notes used during the project
+docs/        download manifests, station lists, review logs, requirements.txt,
+             the Spark physical plans and query-plan export, and the planning
+             notes used during the project
 tableau/     packaged Tableau workbook (15 worksheets, 6 dashboards) and the
              26 CSV datasets it reads, exported by notebook 10
-evidence/    102 screen captures of installation, execution and results
 ```
 
-NOAA's own `ghcnh_DOCUMENTATION.pdf` and `ghcnh-columns.pdf` are not redistributed here;
-both are available from the documentation link above.
+NOAA's PDF documentation is not redistributed here; the plain-text equivalents it ships
+with (`docs/ghcnh_DOCUMENTATION.txt` and `docs/ghcnh-columns.txt`) are included, and the PDFs
+are available from the documentation link above.
+
+Screen captures of installation, execution and results are not kept in this repository. They
+are reproduced in the submitted report, in Appendix A and Appendix C.
 
 ## Running the pipeline
 
@@ -78,7 +82,9 @@ both are available from the documentation link above.
    times, writes to a `.part` file before renaming, and skips anything already complete, so
    it can be stopped and resumed. `scripts/check_download_progress.py` reports progress.
    Place the files unaltered under `raw`.
-3. Run notebooks `00` to `10` in numerical order.
+3. Run notebooks `00` to `10` in numerical order. Notebook `11` is optional and changes
+   nothing: it re-reads the cleaned archive, runs two representative jobs to capture Spark
+   execution DAGs, and writes `docs/spark_dag_plans.txt`.
 
 Every checkpoint is written with `mode("errorifexists")`, so a re-run halts rather than
 silently overwriting an existing result. Delete the target path first if a stage must be
@@ -88,6 +94,14 @@ Spark settings differ by stage and are set in the first cell of each notebook: `
 with 32 shuffle partitions for full-archive profiling and cleaning, `local[2]` with 64 for
 feature engineering, modelling and benchmarking, 2 GB driver memory throughout, and the
 session timezone fixed to UTC.
+
+## Execution DAGs
+
+Notebook `11` runs with adaptive query execution disabled, so the graph Spark builds matches
+the code rather than its runtime rewrite. `docs/spark_dag_plans.txt` holds the physical plans
+for both jobs and `docs/spark_sql_query_plan.svg` is Spark's own export of the query plan. The
+scan nodes record partition pruning, predicate pushdown and a read schema of two columns out
+of 341 — the columnar access behaviour behind the Parquet result below.
 
 ## Reproducibility
 

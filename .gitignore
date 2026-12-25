@@ -45,3 +45,6 @@ docs/ghcnh-columns.pdf
 # ─── Superseded / empty ───
 connection_test.txt
 report/
+
+# Screen captures: kept locally, reproduced in the report
+evidence/

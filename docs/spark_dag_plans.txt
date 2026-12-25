@@ -1,0 +1,115 @@
+==============================================================================
+JOB A  aggregate + join + window
+==============================================================================
+== Parsed Logical Plan ==
+'Sort ['stations DESC NULLS LAST], true
++- Aggregate [country_code#1030], [country_code#1030, count(distinct STATION#341) AS stations#1375L, sum(seq#1373) AS seq_sum#1376L, max(n_obs#683L) AS max_station_obs#1377L]
+   +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L, first_obs#684, last_obs#685, seq#1373]
+      +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L, first_obs#684, last_obs#685, seq#1373, seq#1373]
+         +- Window [row_number() windowspecdefinition(STATION#341, observation_timestamp#669 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS seq#1373], [STATION#341], [observation_timestamp#669 ASC NULLS FIRST]
+            +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L, first_obs#684, last_obs#685]
+               +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L, first_obs#684, last_obs#685]
+                  +- Join Inner, (STATION#341 = STATION#1031)
+                     :- Project [STATION#341, observation_timestamp#669, substring(STATION#341, 1, 2) AS country_code#1030]
+                     :  +- Project [STATION#341, observation_timestamp#669]
+                     :     +- Filter (Year#681 >= 2024)
+                     :        +- Relation [STATION#341,Station_name#342,DATE#343,Month#344,Day#345,Hour#346,Minute#347,LATITUDE#348,LONGITUDE#349,ELEVATION#350,temperature#351,temperature_Measurement_Code#352,temperature_Quality_Code#353,temperature_Report_Type#354,temperature_Source_Code#355,temperature_Source_Station_ID#356,dew_point_temperature#357,dew_point_temperature_Measurement_Code#358,dew_point_temperature_Quality_Code#359,dew_point_temperature_Report_Type#360,dew_point_temperature_Source_Code#361,dew_point_temperature_Source_Station_ID#362,station_level_pressure#363,station_level_pressure_Measurement_Code#364,station_level_pressure_Quality_Code#365,... 316 more fields] parquet
+                     +- Aggregate [STATION#1031], [STATION#1031, count(1) AS n_obs#683L, min(observation_timestamp#1359) AS first_obs#684, max(observation_timestamp#1359) AS last_obs#685]
+                        +- Filter (Year#1371 >= 2024)
+                           +- Relation [STATION#1031,Station_name#1032,DATE#1033,Month#1034,Day#1035,Hour#1036,Minute#1037,LATITUDE#1038,LONGITUDE#1039,ELEVATION#1040,temperature#1041,temperature_Measurement_Code#1042,temperature_Quality_Code#1043,temperature_Report_Type#1044,temperature_Source_Code#1045,temperature_Source_Station_ID#1046,dew_point_temperature#1047,dew_point_temperature_Measurement_Code#1048,dew_point_temperature_Quality_Code#1049,dew_point_temperature_Report_Type#1050,dew_point_temperature_Source_Code#1051,dew_point_temperature_Source_Station_ID#1052,station_level_pressure#1053,station_level_pressure_Measurement_Code#1054,station_level_pressure_Quality_Code#1055,... 316 more fields] parquet
+
+== Analyzed Logical Plan ==
+country_code: string, stations: bigint, seq_sum: bigint, max_station_obs: bigint
+Sort [stations#1375L DESC NULLS LAST], true
++- Aggregate [country_code#1030], [country_code#1030, count(distinct STATION#341) AS stations#1375L, sum(seq#1373) AS seq_sum#1376L, max(n_obs#683L) AS max_station_obs#1377L]
+   +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L, first_obs#684, last_obs#685, seq#1373]
+      +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L, first_obs#684, last_obs#685, seq#1373, seq#1373]
+         +- Window [row_number() windowspecdefinition(STATION#341, observation_timestamp#669 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS seq#1373], [STATION#341], [observation_timestamp#669 ASC NULLS FIRST]
+            +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L, first_obs#684, last_obs#685]
+               +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L, first_obs#684, last_obs#685]
+                  +- Join Inner, (STATION#341 = STATION#1031)
+                     :- Project [STATION#341, observation_timestamp#669, substring(STATION#341, 1, 2) AS country_code#1030]
+                     :  +- Project [STATION#341, observation_timestamp#669]
+                     :     +- Filter (Year#681 >= 2024)
+                     :        +- Relation [STATION#341,Station_name#342,DATE#343,Month#344,Day#345,Hour#346,Minute#347,LATITUDE#348,LONGITUDE#349,ELEVATION#350,temperature#351,temperature_Measurement_Code#352,temperature_Quality_Code#353,temperature_Report_Type#354,temperature_Source_Code#355,temperature_Source_Station_ID#356,dew_point_temperature#357,dew_point_temperature_Measurement_Code#358,dew_point_temperature_Quality_Code#359,dew_point_temperature_Report_Type#360,dew_point_temperature_Source_Code#361,dew_point_temperature_Source_Station_ID#362,station_level_pressure#363,station_level_pressure_Measurement_Code#364,station_level_pressure_Quality_Code#365,... 316 more fields] parquet
+                     +- Aggregate [STATION#1031], [STATION#1031, count(1) AS n_obs#683L, min(observation_timestamp#1359) AS first_obs#684, max(observation_timestamp#1359) AS last_obs#685]
+                        +- Filter (Year#1371 >= 2024)
+                           +- Relation [STATION#1031,Station_name#1032,DATE#1033,Month#1034,Day#1035,Hour#1036,Minute#1037,LATITUDE#1038,LONGITUDE#1039,ELEVATION#1040,temperature#1041,temperature_Measurement_Code#1042,temperature_Quality_Code#1043,temperature_Report_Type#1044,temperature_Source_Code#1045,temperature_Source_Station_ID#1046,dew_point_temperature#1047,dew_point_temperature_Measurement_Code#1048,dew_point_temperature_Quality_Code#1049,dew_point_temperature_Report_Type#1050,dew_point_temperature_Source_Code#1051,dew_point_temperature_Source_Station_ID#1052,station_level_pressure#1053,station_level_pressure_Measurement_Code#1054,station_level_pressure_Quality_Code#1055,... 316 more fields] parquet
+
+== Optimized Logical Plan ==
+Sort [stations#1375L DESC NULLS LAST], true
++- Aggregate [country_code#1030], [country_code#1030, count(distinct STATION#341) AS stations#1375L, sum(seq#1373) AS seq_sum#1376L, max(n_obs#683L) AS max_station_obs#1377L]
+   +- Project [STATION#341, country_code#1030, n_obs#683L, seq#1373]
+      +- Window [row_number() windowspecdefinition(STATION#341, observation_timestamp#669 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS seq#1373], [STATION#341], [observation_timestamp#669 ASC NULLS FIRST]
+         +- Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L]
+            +- Join Inner, (STATION#341 = STATION#1031)
+               :- Project [STATION#341, observation_timestamp#669, substring(STATION#341, 1, 2) AS country_code#1030]
+               :  +- Filter ((isnotnull(Year#681) AND (Year#681 >= 2024)) AND isnotnull(STATION#341))
+               :     +- Relation [STATION#341,Station_name#342,DATE#343,Month#344,Day#345,Hour#346,Minute#347,LATITUDE#348,LONGITUDE#349,ELEVATION#350,temperature#351,temperature_Measurement_Code#352,temperature_Quality_Code#353,temperature_Report_Type#354,temperature_Source_Code#355,temperature_Source_Station_ID#356,dew_point_temperature#357,dew_point_temperature_Measurement_Code#358,dew_point_temperature_Quality_Code#359,dew_point_temperature_Report_Type#360,dew_point_temperature_Source_Code#361,dew_point_temperature_Source_Station_ID#362,station_level_pressure#363,station_level_pressure_Measurement_Code#364,station_level_pressure_Quality_Code#365,... 316 more fields] parquet
+               +- Aggregate [STATION#1031], [STATION#1031, count(1) AS n_obs#683L]
+                  +- Project [STATION#1031]
+                     +- Filter ((isnotnull(Year#1371) AND (Year#1371 >= 2024)) AND isnotnull(STATION#1031))
+                        +- Relation [STATION#1031,Station_name#1032,DATE#1033,Month#1034,Day#1035,Hour#1036,Minute#1037,LATITUDE#1038,LONGITUDE#1039,ELEVATION#1040,temperature#1041,temperature_Measurement_Code#1042,temperature_Quality_Code#1043,temperature_Report_Type#1044,temperature_Source_Code#1045,temperature_Source_Station_ID#1046,dew_point_temperature#1047,dew_point_temperature_Measurement_Code#1048,dew_point_temperature_Quality_Code#1049,dew_point_temperature_Report_Type#1050,dew_point_temperature_Source_Code#1051,dew_point_temperature_Source_Station_ID#1052,station_level_pressure#1053,station_level_pressure_Measurement_Code#1054,station_level_pressure_Quality_Code#1055,... 316 more fields] parquet
+
+== Physical Plan ==
+*(8) Sort [stations#1375L DESC NULLS LAST], true, 0
++- Exchange rangepartitioning(stations#1375L DESC NULLS LAST, 64), ENSURE_REQUIREMENTS, [plan_id=408]
+   +- *(7) HashAggregate(keys=[country_code#1030], functions=[sum(seq#1373), max(n_obs#683L), count(distinct STATION#341)], output=[country_code#1030, stations#1375L, seq_sum#1376L, max_station_obs#1377L])
+      +- Exchange hashpartitioning(country_code#1030, 64), ENSURE_REQUIREMENTS, [plan_id=404]
+         +- *(6) HashAggregate(keys=[country_code#1030], functions=[merge_sum(seq#1373), merge_max(n_obs#683L), partial_count(distinct STATION#341)], output=[country_code#1030, sum#1393L, max#1395L, count#1398L])
+            +- *(6) HashAggregate(keys=[country_code#1030, STATION#341], functions=[merge_sum(seq#1373), merge_max(n_obs#683L)], output=[country_code#1030, STATION#341, sum#1393L, max#1395L])
+               +- *(6) HashAggregate(keys=[country_code#1030, STATION#341], functions=[partial_sum(seq#1373), partial_max(n_obs#683L)], output=[country_code#1030, STATION#341, sum#1393L, max#1395L])
+                  +- *(6) Project [STATION#341, country_code#1030, n_obs#683L, seq#1373]
+                     +- Window [row_number() windowspecdefinition(STATION#341, observation_timestamp#669 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS seq#1373], [STATION#341], [observation_timestamp#669 ASC NULLS FIRST]
+                        +- *(5) Sort [STATION#341 ASC NULLS FIRST, observation_timestamp#669 ASC NULLS FIRST], false, 0
+                           +- *(5) Project [STATION#341, observation_timestamp#669, country_code#1030, n_obs#683L]
+                              +- *(5) SortMergeJoin [STATION#341], [STATION#1031], Inner
+                                 :- *(2) Sort [STATION#341 ASC NULLS FIRST], false, 0
+                                 :  +- Exchange hashpartitioning(STATION#341, 64), ENSURE_REQUIREMENTS, [plan_id=376]
+                                 :     +- *(1) Project [STATION#341, observation_timestamp#669, substring(STATION#341, 1, 2) AS country_code#1030]
+                                 :        +- *(1) Filter isnotnull(STATION#341)
+                                 :           +- *(1) ColumnarToRow
+                                 :              +- FileScan parquet [STATION#341,observation_timestamp#669,Year#681] Batched: true, DataFilters: [isnotnull(STATION#341)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:9000/user/mausam/ST7082CEM_Weather_Project/cleaned/we..., PartitionFilters: [isnotnull(Year#681), (Year#681 >= 2024)], PushedFilters: [IsNotNull(STATION)], ReadSchema: struct<STATION:string,observation_timestamp:timestamp>
+                                 +- *(4) Sort [STATION#1031 ASC NULLS FIRST], false, 0
+                                    +- *(4) HashAggregate(keys=[STATION#1031], functions=[count(1)], output=[STATION#1031, n_obs#683L])
+                                       +- Exchange hashpartitioning(STATION#1031, 64), ENSURE_REQUIREMENTS, [plan_id=387]
+                                          +- *(3) HashAggregate(keys=[STATION#1031], functions=[partial_count(1)], output=[STATION#1031, count#1401L])
+                                             +- *(3) Project [STATION#1031]
+                                                +- *(3) Filter isnotnull(STATION#1031)
+                                                   +- *(3) ColumnarToRow
+                                                      +- FileScan parquet [STATION#1031,Year#1371] Batched: true, DataFilters: [isnotnull(STATION#1031)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:9000/user/mausam/ST7082CEM_Weather_Project/cleaned/we..., PartitionFilters: [isnotnull(Year#1371), (Year#1371 >= 2024)], PushedFilters: [IsNotNull(STATION)], ReadSchema: struct<STATION:string>
+
+
+==============================================================================
+JOB B  partitioned yearly scan
+==============================================================================
+== Parsed Logical Plan ==
+'Sort ['Year ASC NULLS FIRST], true
++- Aggregate [Year#681], [Year#681, count(1) AS rows#1422L, count(distinct STATION#341) AS stations#1423L]
+   +- Relation [STATION#341,Station_name#342,DATE#343,Month#344,Day#345,Hour#346,Minute#347,LATITUDE#348,LONGITUDE#349,ELEVATION#350,temperature#351,temperature_Measurement_Code#352,temperature_Quality_Code#353,temperature_Report_Type#354,temperature_Source_Code#355,temperature_Source_Station_ID#356,dew_point_temperature#357,dew_point_temperature_Measurement_Code#358,dew_point_temperature_Quality_Code#359,dew_point_temperature_Report_Type#360,dew_point_temperature_Source_Code#361,dew_point_temperature_Source_Station_ID#362,station_level_pressure#363,station_level_pressure_Measurement_Code#364,station_level_pressure_Quality_Code#365,... 316 more fields] parquet
+
+== Analyzed Logical Plan ==
+Year: int, rows: bigint, stations: bigint
+Sort [Year#681 ASC NULLS FIRST], true
++- Aggregate [Year#681], [Year#681, count(1) AS rows#1422L, count(distinct STATION#341) AS stations#1423L]
+   +- Relation [STATION#341,Station_name#342,DATE#343,Month#344,Day#345,Hour#346,Minute#347,LATITUDE#348,LONGITUDE#349,ELEVATION#350,temperature#351,temperature_Measurement_Code#352,temperature_Quality_Code#353,temperature_Report_Type#354,temperature_Source_Code#355,temperature_Source_Station_ID#356,dew_point_temperature#357,dew_point_temperature_Measurement_Code#358,dew_point_temperature_Quality_Code#359,dew_point_temperature_Report_Type#360,dew_point_temperature_Source_Code#361,dew_point_temperature_Source_Station_ID#362,station_level_pressure#363,station_level_pressure_Measurement_Code#364,station_level_pressure_Quality_Code#365,... 316 more fields] parquet
+
+== Optimized Logical Plan ==
+Sort [Year#681 ASC NULLS FIRST], true
++- Aggregate [Year#681], [Year#681, count(1) AS rows#1422L, count(distinct STATION#341) AS stations#1423L]
+   +- Project [STATION#341, Year#681]
+      +- Relation [STATION#341,Station_name#342,DATE#343,Month#344,Day#345,Hour#346,Minute#347,LATITUDE#348,LONGITUDE#349,ELEVATION#350,temperature#351,temperature_Measurement_Code#352,temperature_Quality_Code#353,temperature_Report_Type#354,temperature_Source_Code#355,temperature_Source_Station_ID#356,dew_point_temperature#357,dew_point_temperature_Measurement_Code#358,dew_point_temperature_Quality_Code#359,dew_point_temperature_Report_Type#360,dew_point_temperature_Source_Code#361,dew_point_temperature_Source_Station_ID#362,station_level_pressure#363,station_level_pressure_Measurement_Code#364,station_level_pressure_Quality_Code#365,... 316 more fields] parquet
+
+== Physical Plan ==
+*(4) Sort [Year#681 ASC NULLS FIRST], true, 0
++- Exchange rangepartitioning(Year#681 ASC NULLS FIRST, 64), ENSURE_REQUIREMENTS, [plan_id=528]
+   +- *(3) HashAggregate(keys=[Year#681], functions=[count(1), count(distinct STATION#341)], output=[Year#681, rows#1422L, stations#1423L])
+      +- Exchange hashpartitioning(Year#681, 64), ENSURE_REQUIREMENTS, [plan_id=524]
+         +- *(2) HashAggregate(keys=[Year#681], functions=[merge_count(1), partial_count(distinct STATION#341)], output=[Year#681, count#1771L, count#1774L])
+            +- *(2) HashAggregate(keys=[Year#681, STATION#341], functions=[merge_count(1)], output=[Year#681, STATION#341, count#1771L])
+               +- Exchange hashpartitioning(Year#681, STATION#341, 64), ENSURE_REQUIREMENTS, [plan_id=519]
+                  +- *(1) HashAggregate(keys=[Year#681, STATION#341], functions=[partial_count(1)], output=[Year#681, STATION#341, count#1771L])
+                     +- *(1) ColumnarToRow
+                        +- FileScan parquet [STATION#341,Year#681] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://localhost:9000/user/mausam/ST7082CEM_Weather_Project/cleaned/we..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<STATION:string>
+
+
